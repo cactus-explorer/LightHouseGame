@@ -30,6 +30,12 @@ public class HexGridSystem : MonoBehaviour
 
     public float HexRadius => hexRadius;
 
+    /// <summary>
+    /// How much the grid object is scaled in the scene (e.g. 1.73 to fit the map's docks).
+    /// Anything placed in world units (ship height, arrow widths...) multiplies by this.
+    /// </summary>
+    public float WorldScale => Mathf.Abs(transform.lossyScale.x);
+
     /// <summary>Change the grid size. Only works before the grid is built (LevelLoader calls it first).</summary>
     public void SetRadius(int radius)
     {
@@ -132,7 +138,7 @@ public class HexGridSystem : MonoBehaviour
         foreach (var coord in hexRenderers.Keys)
         {
             Vector3 p = GetHexWorldPosition(coord);
-            var hex = new Bounds(p, new Vector3(hexRadius * 2f, 0f, hexRadius * 2f));
+            var hex = new Bounds(p, new Vector3(hexRadius * 2f, 0f, hexRadius * 2f) * WorldScale);
             if (first) { b = hex; first = false; }
             else b.Encapsulate(hex);
         }

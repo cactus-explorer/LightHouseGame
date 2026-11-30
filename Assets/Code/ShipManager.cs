@@ -354,7 +354,10 @@ public class ShipManager : MonoBehaviour
     }
 
     private Vector3 ShipPos(Vector2Int coord) =>
-        gridSystem.GetWorldPositionUnchecked(coord) + Vector3.up * shipHeight;
+        gridSystem.GetWorldPositionUnchecked(coord) + Vector3.up * (shipHeight * Scale);
+
+    /// <summary>The grid's scale in the scene; ships and their arrows follow it.</summary>
+    private float Scale => gridSystem != null ? gridSystem.WorldScale : 1f;
 
     // ------------------------------------------------------------------ Spawning
 
@@ -513,7 +516,7 @@ public class ShipManager : MonoBehaviour
 
         for (float t = 0f; t < 1f; t += Time.deltaTime / duration)
         {
-            s.root.transform.position = start + Vector3.down * (0.8f * t);
+            s.root.transform.position = start + Vector3.down * (0.8f * t * Scale);
             s.visual.rotation = Quaternion.Slerp(startRot, endRot, t);
             yield return null;
         }
@@ -581,7 +584,7 @@ public class ShipManager : MonoBehaviour
             new Keyframe(0.7f, 0.32f),
             new Keyframe(1f, 0f));
         line.widthCurve = width;
-        line.widthMultiplier = 1f;
+        line.widthMultiplier = Scale;
         return line;
     }
 
@@ -603,7 +606,7 @@ public class ShipManager : MonoBehaviour
         }
 
         // Start the arrow a little ahead of the ship and keep it just above the water.
-        float drop = shipHeight - 0.05f;
+        float drop = (shipHeight - 0.05f) * Scale;
         for (int i = 0; i < points.Count; i++) points[i] += Vector3.down * drop;
         points[0] = Vector3.Lerp(points[0], points[1], 0.25f);
 

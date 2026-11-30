@@ -60,10 +60,12 @@ public class BellTower : MonoBehaviour
         root = new GameObject("BellTower").transform;
         root.position = transform.position;
         root.rotation = transform.rotation;
+        float scale = gridSystem != null ? gridSystem.WorldScale : 1f;
+        root.localScale = Vector3.one * scale; // same size relative to the hexes as before
         if (autoPlace && gridSystem != null)
         {
             Bounds b = gridSystem.GetWorldBounds();
-            root.position = new Vector3(b.min.x, b.center.y, b.min.z) + offsetFromGridCorner;
+            root.position = new Vector3(b.min.x, b.center.y, b.min.z) + offsetFromGridCorner * scale;
         }
 
         Build();

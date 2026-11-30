@@ -191,3 +191,13 @@ Still empty: Ship Saved, Chord Change Click, Turn Warning Tick, Level Won / Lost
 ## Gameplay camera
 
 The SampleScene camera is placed by hand at (-1.59, 27.9, -5.63), rotated 77.2° on X. **Frame On Start** on CameraRig is off, so neither CameraRig nor the BellTower moves it. Turn it back on to go back to automatic framing.
+
+## Grid lined up with the docks
+
+The map's docks are nine piers whose ends trace the same `<` shape as the left edge of a radius-4 hex grid, so each pier is a port where ships come in. To line them up, the **GameManager** object (which owns the grid, ships, rocks, clouds and monster) is:
+- **scaled 1.73** (hexes are about 3 m across)
+- **moved to (-1.56, -0.17, -0.29)**, which puts each left-edge hex at the end of a pier, and the grid 2 cm above the map's water
+
+Every pier end meets its hex to within 0.4 m, and no hex has land inside it. To fit it this way, **all three levels now use grid radius 4** (9 rows for 9 piers); levels 2 and 3 used radius 5 before.
+
+Ship height, arrow widths, sinking, the monster's arrow, spray, popups, camera shake and the bell tower all follow the grid's scale automatically (`HexGridSystem.WorldScale`), so the GameManager can be rescaled freely.
