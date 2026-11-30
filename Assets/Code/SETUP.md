@@ -170,7 +170,7 @@ If a ship sails backwards, add 180 to its model's Y rotation.
 - the **letter**: How to Play
 - the **bed**: Quit
 
-The buttons are still there, moved to the left (**Buttons X** on MainMenu) and with the dim turned down to 0.15, so the room shows. Turn off **Show Buttons** to go fully diegetic.
+The menu buttons are turned off (**Show Buttons** on MainMenu), so the room is the menu. Enter still starts the game. The Levels screen has no hotspot yet, so it's only reachable with the buttons on.
 
 **Sounds wired in:**
 

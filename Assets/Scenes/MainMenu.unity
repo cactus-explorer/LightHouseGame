@@ -305,6 +305,7 @@ MonoBehaviour:
   clickSound: {fileID: 8300000, guid: 5cd4dcb2250e8314f812442ec8f73962, type: 3}
   backgroundDim: 0.15
   buttonsX: -620
+  showButtons: 0
 --- !u!114 &700000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
