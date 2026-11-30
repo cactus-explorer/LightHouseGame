@@ -386,6 +386,25 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &330585548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89538fe472674468b9fea5e414a606be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraRig
+  targetCamera: {fileID: 0}
+  gridSystem: {fileID: 0}
+  pitch: 55
+  yaw: 0
+  margin: 1.15
+  focusOffsetZ: 0
+  frameOnStart: 0
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -651,6 +670,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47aeb04faeeea780db15f144520aadcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipManager
+  gridSystem: {fileID: 0}
+  timeManager: {fileID: 0}
+  obstacleManager: {fileID: 0}
   spawnTable:
   - type: 0
     prefab: {fileID: 3427594806858576982, guid: 56dfd39a110e55106a654e389c31a6fb, type: 3}
@@ -670,6 +692,15 @@ MonoBehaviour:
   - type: 5
     prefab: {fileID: 3427594806858576982, guid: 3a2d4d95e90fb3feda37399d4c28874c, type: 3}
     unlockAfterTurn: 15
+  modelYawOffset: 0
+  turnsPerSpawn: 2
+  maxShipsOnBoard: 8
+  moveDuration: 0.4
+  shipHeight: 0.2
+  arrowMaterial: {fileID: 0}
+  queuedArrowColor: {r: 1, g: 0.85, b: 0.1, a: 0.95}
+  defaultArrowColor: {r: 1, g: 1, b: 1, a: 0.35}
+  enterAdvancesTurn: 1
 --- !u!114 &934283175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -688,6 +719,7 @@ MonoBehaviour:
   defaultColor: {r: 1, g: 1, b: 1, a: 1}
   highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   tileMaterial: {fileID: 2100000, guid: b345cccafe7b90ef78f7379b61f32df0, type: 2}
+  enableClickSelect: 0
 --- !u!114 &934283176
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -702,7 +734,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TimeManager
   audioSource: {fileID: 51129757}
   audioClip: {fileID: 8300000, guid: 33c83173b6ae78cc3b77844882543cab, type: 3}
+  chordNames:
+  - C
+  - F
+  - G
+  - C
+  chordDuration: 8
+  musicSpeed: 1
   currentNote: 
+  currentChordIndex: -1
 --- !u!114 &934283177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -715,7 +755,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f61a715db76479e81fcf038682cfb7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleManager
+  gridSystem: {fileID: 0}
+  shipManager: {fileID: 0}
+  rockCoords: []
+  randomRockCount: 6
+  randomSeed: 0
+  spawnSafeColumns: 2
   rockPrefab: {fileID: 4000000000000000001, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+  placeholderRockColor: {r: 0.35, g: 0.33, b: 0.3, a: 1}
+  monsterCount: 1
+  monsterFirstTurn: 6
+  monsterMinDistanceFromShips: 3
+  monsterPrefab: {fileID: 0}
+  placeholderMonsterColor: {r: 0.45, g: 0.15, b: 0.55, a: 1}
+  monsterTelegraphTint: {r: 1, g: 0.3, b: 0.25, a: 1}
+  enableStorms: 1
+  stormFirstTurn: 10
+  turnsBetweenStorms: 5
+  stormSize: {x: 2, y: 4}
+  stormActiveTurns: 3
   stormPrefab: {fileID: 4000000000000000001, guid: 55246535d0eb4475b03b25d69cbb0b47, type: 3}
 --- !u!114 &934283178
 MonoBehaviour:
@@ -729,6 +787,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf20032d45b0498aa8b484011603a634, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  shipManager: {fileID: 0}
+  menuSceneName: MainMenu
+  shipsToSave: 10
+  maxWrecks: 3
 --- !u!114 &934283179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -741,6 +803,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3cfedc0123e416397ed645ac058962a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameHUD
+  shipManager: {fileID: 0}
+  timeManager: {fileID: 0}
+  gameManager: {fileID: 0}
+  panelColor: {r: 0.1, g: 0.08, b: 0.05, a: 0.75}
+  textColor: {r: 0.98, g: 0.93, b: 0.8, a: 1}
+  timerColor: {r: 1, g: 0.8, b: 0.3, a: 1}
+  keyIdleColor: {r: 0.2, g: 0.17, b: 0.12, a: 0.85}
+  keyFlashColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  keyFlashTime: 0.25
+  warningSeconds: 2
+  warningColor: {r: 1, g: 0.3, b: 0.2, a: 1}
+  starOnColor: {r: 1, g: 0.82, b: 0.25, a: 1}
+  starOffColor: {r: 1, g: 1, b: 1, a: 0.15}
 --- !u!114 &934283180
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -753,17 +828,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42f14ef0660b437cb1f2dcb2f1474e41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameAudio
+  shipManager: {fileID: 0}
+  timeManager: {fileID: 0}
+  gameManager: {fileID: 0}
+  obstacleManager: {fileID: 0}
+  sfxSource: {fileID: 0}
+  ambienceSource: {fileID: 0}
+  stormAmbienceSource: {fileID: 0}
   moveSlosh: {fileID: 8300000, guid: fcd421865466a0d4f9166829fd45c7ad, type: 3}
   crack: {fileID: 8300000, guid: cdb83de6dbdee2948bdc78cac47f0133, type: 3}
+  shipwreck: {fileID: 0}
   shipwreckDinghy: {fileID: 8300000, guid: f0f14f494bbe0774a8b97c30ec15d864, type: 3}
   shipwreckSloop: {fileID: 8300000, guid: 7eab85c9a8794a84bb21c0f90ec3304a, type: 3}
   shipwreckGalleon: {fileID: 8300000, guid: 8fb4f42ba28202d48ac2107b9ecce743, type: 3}
+  shipSaved: {fileID: 0}
+  chordChangeClick: {fileID: 0}
+  turnWarningTick: {fileID: 0}
+  warningSeconds: 2
+  levelWon: {fileID: 0}
+  levelLost: {fileID: 0}
   seaAmbience: {fileID: 8300000, guid: d9a99b82ec9cf504e9f7e52a8f1e0168, type: 3}
   monsterAppears: {fileID: 8300000, guid: 9d1c436428c1c654bbac48f10565886a, type: 3}
   monsterRoar: {fileID: 8300000, guid: 808837fd0d029b446a3f7b1cb5c70ebe, type: 3}
   stormWarning: {fileID: 8300000, guid: a763efcd06e9fd3419d8f953af8a7236, type: 3}
   thunder: {fileID: 8300000, guid: fd6ab913df0c497428e3a0f484bc3605, type: 3}
   stormAmbience: {fileID: 8300000, guid: 42b5d979006e2334b89aefc4c19274a2, type: 3}
+  sfxVolume: 0.8
+  ambienceVolume: 0.4
 --- !u!114 &934283181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -776,6 +867,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7a9dbbe2e7547a78cd9fbb23e9c29f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
+  gameManager: {fileID: 0}
+  tutorialLetter: {fileID: 0}
+  volumeStep: 0.1
 --- !u!114 &934283182
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -788,6 +882,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d43f73a42b74d4e9824735b3f2298ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialLetter
+  gameManager: {fileID: 0}
+  showAtStart: 1
+  onlyFirstTime: 1
+  alwaysShowInEditor: 1
+  pages:
+  - 'To whoever takes up the lamp after me,
+
+
+    This old tower is no ordinary lighthouse. Its bells carry over the water, and the ships out there have learned to steer by them. Ring well and they''ll make it home.'
+  - 'The sea keeps time with the music. Every time the chord changes, every ship sails one step east.
+
+
+    Get a ship off the eastern edge of the chart and it''s safe in harbour.'
+  - "Each ship answers to two bells, and the keys float above its mast:\n\u25B2 steers it up and east, \u25BC steers it down and east.\n\nRing before the chord changes. If you ring twice, the last bell is the one they hear. The arrow on the water shows where each ship will go."
+  - 'Mind the hazards.
+
+
+    Rocks don''t move, but they''ll crack a hull.
+
+    The beast marks the water red where it means to strike next.
+
+    Grey clouds mean a storm will break there on the next chord.'
+  - "Galleons can take a few knocks. Sloops are quick, two steps a turn, but fragile.\n\nBring {goal} ships home. Lose {wrecks} and the night is lost.\n\nGood luck, keeper.\n<i>\u2014 the old keeper</i>"
+  paperColor: {r: 0.93, g: 0.87, b: 0.72, a: 1}
+  inkColor: {r: 0.22, g: 0.15, b: 0.08, a: 1}
   pageTurnSound: {fileID: 8300000, guid: 3093d15f3d1fc774380395f3d0682208, type: 3}
 --- !u!114 &934283183
 MonoBehaviour:
@@ -801,6 +920,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a24e8f8c14a4efcbada46af8a9bfd5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapBackground
+  gridSystem: {fileID: 0}
+  mapTexture: {fileID: 0}
+  mapMaterial: {fileID: 0}
+  tint: {r: 0.86, g: 0.78, b: 0.6, a: 1}
+  padding: 2
+  keepAspect: 1
+  heightBelowGrid: 0.02
 --- !u!114 &934283184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -813,19 +939,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 69ebf8152aea4e7eba386ec5a93638db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FeedbackFX
---- !u!114 &330585548
+  shipManager: {fileID: 0}
+  obstacleManager: {fileID: 0}
+  damageShake: 0.08
+  wreckShake: 0.2
+  strikeShake: 0.12
+  shakeDuration: 0.25
+  splashPrefab: {fileID: 0}
+  splashColor: {r: 0.85, g: 0.95, b: 1, a: 0.9}
+  showFloatingText: 1
+  damageColor: {r: 1, g: 0.45, b: 0.35, a: 1}
+  savedColor: {r: 0.55, g: 1, b: 0.55, a: 1}
+  hazardColor: {r: 0.85, g: 0.7, b: 1, a: 1}
+--- !u!114 &934283190
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 330585543}
+  m_GameObject: {fileID: 934283171}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89538fe472674468b9fea5e414a606be, type: 3}
+  m_Script: {fileID: 11500000, guid: 37cd7ae24c074e76b0ec3953e606b944, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraRig
-  frameOnStart: 0
+  m_EditorClassIdentifier: Assembly-CSharp::LevelLoader
+  editorTestLevel: 0
 --- !u!1 &1200000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -870,18 +1008,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc90ccdc1f0e40aaa0bb99d5fb13f9ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BellTower
---- !u!114 &934283190
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 934283171}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 37cd7ae24c074e76b0ec3953e606b944, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LevelLoader
+  gridSystem: {fileID: 0}
+  timeManager: {fileID: 0}
+  autoPlace: 1
+  offsetFromGridCorner: {x: -1.5, y: 0, z: -0.5}
+  towerPrefab: {fileID: 0}
+  bellPrefab: {fileID: 0}
+  bellSpacing: 0.9
+  bellHeight: 3.2
+  swingAngle: 35
+  swingDamping: 4
+  idleColor: {r: 0.55, g: 0.42, b: 0.2, a: 1}
+  showKeyLabels: 1
+  colorC: {r: 1, g: 0.8, b: 0.3, a: 1}
+  colorF: {r: 0.35, g: 0.85, b: 0.8, a: 1}
+  colorG: {r: 0.95, g: 0.45, b: 0.6, a: 1}
 --- !u!1001 &1300000001
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -890,10 +1031,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 919132149155446097, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
-      propertyPath: m_Name
-      value: Map
-      objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -922,15 +1059,78 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
+      propertyPath: m_Name
+      value: Map
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
+--- !u!1001 &1621589625
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4000000000000000001, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+      propertyPath: m_Name
+      value: Rock
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000000000000000002, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.00604
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000000000000000002, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000000000000000002, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.02036
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000000000000000002, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000000000000000002, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000000000000000002, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000000000000000002, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000000000000000002, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000000000000000002, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4000000000000000002, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 81591881400132542, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1621589625}
   - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}
