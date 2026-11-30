@@ -17,6 +17,9 @@ public class MenuInteractable : MonoBehaviour
     [Tooltip("Tint applied to the object's renderers while hovered.")]
     public Color hoverTint = new Color(1f, 0.85f, 0.45f);
 
+    [Tooltip("Objects with the same group light up together (e.g. bed frame, mattress and pillows).")]
+    public string group = "";
+
     private Renderer[] renderers;
     private MaterialPropertyBlock block;
 

@@ -148,3 +148,41 @@ All three allow 3 wrecks. The keeper's letter shows on level 1 only.
 - **Pennant**, a small flag at the masthead in the old purple materials, so A and B can be told apart at a glance
 
 If the galleon sails backwards, set GalleonModel's Y rotation to -90. If it looks too big or small, change its scale. Its sails and hull use the material imported from the FBX. To recolour them, extract the FBX's materials (Model import settings > Materials > Extract Materials) and edit those.
+
+## Vi's models and sounds (integrated)
+
+**Ships** (`Assets/GameObjects`): every ship prefab now uses a real model, with a small flag in the old A/B colour.
+
+| Prefab | Model | Scale | Facing | Stats |
+| --- | --- | --- | --- | --- |
+| DinghyA/B | Dinghy.fbx | 0.2 (~0.6 long) | Y 90 | 1 HP, 1 hex |
+| SloopA/B | Sloop.fbx | 0.055 (~0.9 long) | Y -90 (its bow points the other way in the file) | 2 HP, 2 hexes |
+| GalleonA/B | Galleon.fbx | 0.04 (~1.4 long) | Y 90 | 3 HP, 1 hex |
+
+If a ship sails backwards, add 180 to its model's Y rotation.
+
+**Hazards:** `Rock.prefab` (Rocks.fbx with the Rock material: base colour + normal map, a random rotation per rock) and `StormCloud.prefab` (StormCloud.fbx with its texture, floating about 1.4 above the hex). Both are assigned on ObstacleManager.
+
+**Map:** `Models/Map.fbx` sits in SampleScene at the origin, at full scale. It was modelled around the grid, with the docks on the left where ships come in, open water over the board, and the lighthouse top right. The flat MapBackground quad is turned off so it doesn't cover the water; re-enable it if you remove the map.
+
+**Menu (keeper's study):** `Models/Bedroom/Bedroom.fbx` is in MainMenu, seen from the open front-left corner, lit by the fire, two candles and dim moonlight. **StudyMenuHotspots** (on the Menu object) makes the room clickable by object name:
+- the **map** on the desk: Play
+- the **letter**: How to Play
+- the **bed**: Quit
+
+The buttons are still there, moved to the left (**Buttons X** on MainMenu) and with the dim turned down to 0.15, so the room shows. Turn off **Show Buttons** to go fully diegetic.
+
+**Sounds wired in:**
+
+| Slot | Clip |
+| --- | --- |
+| GameAudio: Move Slosh | ShipMove |
+| GameAudio: Crack | ShipHit |
+| GameAudio: Shipwreck Dinghy / Sloop / Galleon | ShipwreckDinghy / Sloop / Galleon |
+| GameAudio: Sea Ambience | OceanAmbience |
+| GameAudio: Monster Appears / Roar | SeaMonsterWarning / SeaMonsterAttack |
+| GameAudio: Storm Warning / Thunder / Storm Ambience | PreStormAmbience / ThunderCrack / StormAmbience |
+| TutorialLetter: Page Turn | PageTurn |
+| MainMenu: Menu Music / Click | Bedroom Ambience / BedroomClick |
+
+Still empty: Ship Saved, Chord Change Click, Turn Warning Tick, Level Won / Lost, and the 15 bell notes (still the piano).

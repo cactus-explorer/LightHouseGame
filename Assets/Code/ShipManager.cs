@@ -66,6 +66,8 @@ public class ShipManager : MonoBehaviour
     // Events for sound, HUD and GameManager. The Vector3 is the ship's world position.
     public event Action<Vector3> OnShipDamaged;
     public event Action<Vector3> OnShipWrecked;
+    /// <summary>Same as OnShipWrecked, with the ship's type (for per-type wreck sounds).</summary>
+    public event Action<ShipType, Vector3> OnShipWreckedType;
     public event Action<Vector3> OnShipSaved;
     public event Action<Vector3> OnShipSpawned;
     public event Action<int> OnTurnAdvanced;
@@ -195,6 +197,7 @@ public class ShipManager : MonoBehaviour
             s.wrecked = true;
             WreckedCount++;
             OnShipWrecked?.Invoke(here);
+            OnShipWreckedType?.Invoke(s.data.type, here);
         }
         UpdateLabel(s);
         return true;
@@ -337,6 +340,7 @@ public class ShipManager : MonoBehaviour
             s.wrecked = true;
             WreckedCount++;
             OnShipWrecked?.Invoke(here);
+            OnShipWreckedType?.Invoke(s.data.type, here);
         }
     }
 

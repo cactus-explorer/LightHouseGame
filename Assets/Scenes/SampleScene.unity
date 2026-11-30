@@ -715,6 +715,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4f61a715db76479e81fcf038682cfb7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleManager
+  rockPrefab: {fileID: 4000000000000000001, guid: f6307f3c92e74615a05612c84bd3168d, type: 3}
+  stormPrefab: {fileID: 4000000000000000001, guid: 55246535d0eb4475b03b25d69cbb0b47, type: 3}
 --- !u!114 &934283178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -751,6 +753,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42f14ef0660b437cb1f2dcb2f1474e41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameAudio
+  moveSlosh: {fileID: 8300000, guid: fcd421865466a0d4f9166829fd45c7ad, type: 3}
+  crack: {fileID: 8300000, guid: cdb83de6dbdee2948bdc78cac47f0133, type: 3}
+  shipwreckDinghy: {fileID: 8300000, guid: f0f14f494bbe0774a8b97c30ec15d864, type: 3}
+  shipwreckSloop: {fileID: 8300000, guid: 7eab85c9a8794a84bb21c0f90ec3304a, type: 3}
+  shipwreckGalleon: {fileID: 8300000, guid: 8fb4f42ba28202d48ac2107b9ecce743, type: 3}
+  seaAmbience: {fileID: 8300000, guid: d9a99b82ec9cf504e9f7e52a8f1e0168, type: 3}
+  monsterAppears: {fileID: 8300000, guid: 9d1c436428c1c654bbac48f10565886a, type: 3}
+  monsterRoar: {fileID: 8300000, guid: 808837fd0d029b446a3f7b1cb5c70ebe, type: 3}
+  stormWarning: {fileID: 8300000, guid: a763efcd06e9fd3419d8f953af8a7236, type: 3}
+  thunder: {fileID: 8300000, guid: fd6ab913df0c497428e3a0f484bc3605, type: 3}
+  stormAmbience: {fileID: 8300000, guid: 42b5d979006e2334b89aefc4c19274a2, type: 3}
 --- !u!114 &934283181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -775,6 +788,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d43f73a42b74d4e9824735b3f2298ac, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TutorialLetter
+  pageTurnSound: {fileID: 8300000, guid: 3093d15f3d1fc774380395f3d0682208, type: 3}
 --- !u!114 &934283183
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -782,7 +796,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 934283171}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4a24e8f8c14a4efcbada46af8a9bfd5d, type: 3}
   m_Name: 
@@ -867,6 +881,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37cd7ae24c074e76b0ec3953e606b944, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelLoader
+--- !u!1001 &1300000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 919132149155446097, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
+      propertyPath: m_Name
+      value: Map
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d184a9f0a9c490b4b8b5054a4e9fd3d0, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -877,3 +936,4 @@ SceneRoots:
   - {fileID: 51129758}
   - {fileID: 934283173}
   - {fileID: 1200000002}
+  - {fileID: 1300000001}
