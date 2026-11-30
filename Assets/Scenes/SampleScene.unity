@@ -1011,7 +1011,7 @@ MonoBehaviour:
   gridSystem: {fileID: 0}
   timeManager: {fileID: 0}
   autoPlace: 1
-  offsetFromGridCorner: {x: -1.5, y: 0, z: -0.5}
+  offsetFromGridCorner: {x: -1.5, y: 0, z: 1.62}
   towerPrefab: {fileID: 0}
   bellPrefab: {fileID: 0}
   bellSpacing: 0.9
