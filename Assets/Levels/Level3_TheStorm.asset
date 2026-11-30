@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelName: The Storm
   description: Keep the light burning through the storm.
-  gridRadius: 5
+  gridRadius: 4
   randomRockCount: 7
   rockCoords: []
   randomSeed: 0

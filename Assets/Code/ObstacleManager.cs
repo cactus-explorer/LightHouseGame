@@ -230,6 +230,7 @@ public class ObstacleManager : MonoBehaviour
             : Placeholder(PrimitiveType.Cylinder, new Vector3(0.9f, 0.25f, 0.9f), Vector3.zero, placeholderRockColor);
 
         rockObj.name = $"Rock_{coord.x}_{coord.y}";
+        if (rockPrefab != null) rockObj.transform.rotation = Quaternion.Euler(0f, rng.Next(360), 0f); // so the rocks don't all look the same
         Obstacle obstacle = rockObj.GetComponent<Obstacle>();
         if (obstacle == null) obstacle = rockObj.AddComponent<Obstacle>();
         Register(obstacle, coord);

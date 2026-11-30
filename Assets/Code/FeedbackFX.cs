@@ -30,6 +30,7 @@ public class FeedbackFX : MonoBehaviour
     [SerializeField] private Color hazardColor = new Color(0.85f, 0.7f, 1f);
 
     private ParticleSystem splash;
+    private float scale = 1f; // follows the hex grid's scale in the scene
     private Transform cam;
     private Vector3 camRestPosition;
     private float shakeTimeLeft;
@@ -39,6 +40,9 @@ public class FeedbackFX : MonoBehaviour
     {
         if (shipManager == null) shipManager = FindAnyObjectByType<ShipManager>();
         if (obstacleManager == null) obstacleManager = FindAnyObjectByType<ObstacleManager>();
+
+        var grid = FindAnyObjectByType<HexGridSystem>();
+        if (grid != null) scale = grid.WorldScale;
 
         splash = splashPrefab != null ? Instantiate(splashPrefab, transform) : CreateSplash();
 
@@ -83,7 +87,7 @@ public class FeedbackFX : MonoBehaviour
     {
         Shake(wreckShake);
         Splash(pos, 30);
-        Popup(pos + Vector3.up * 0.5f, "Wrecked!", damageColor);
+        Popup(pos + Vector3.up * (0.5f * scale), "Wrecked!", damageColor);
     }
 
     private void HandleSaved(Vector3 pos) => Popup(pos, "Home!", savedColor);
@@ -106,7 +110,7 @@ public class FeedbackFX : MonoBehaviour
             cam = Camera.main.transform;
             camRestPosition = cam.position; // where CameraRig left it
         }
-        shakeStrength = Mathf.Max(shakeStrength * (shakeTimeLeft / shakeDuration), strength);
+        shakeStrength = Mathf.Max(shakeStrength * (shakeTimeLeft / shakeDuration), strength * scale);
         shakeTimeLeft = shakeDuration;
     }
 
@@ -152,6 +156,7 @@ public class FeedbackFX : MonoBehaviour
         main.gravityModifier = 1.2f;
         main.simulationSpace = ParticleSystemSimulationSpace.World;
         main.maxParticles = 300;
+        main.scalingMode = ParticleSystemScalingMode.Hierarchy; // spray grows with the grid's scale
 
         var emission = ps.emission;
         emission.enabled = false; // only bursts via Emit()
@@ -182,7 +187,7 @@ public class FeedbackFX : MonoBehaviour
     private void Popup(Vector3 pos, string text, Color color)
     {
         if (!showFloatingText) return;
-        StartCoroutine(PopupRoutine(pos + Vector3.up * 1.0f, text, color));
+        StartCoroutine(PopupRoutine(pos + Vector3.up * (1.0f * scale), text, color));
     }
 
     private IEnumerator PopupRoutine(Vector3 start, string text, Color color)
@@ -204,7 +209,7 @@ public class FeedbackFX : MonoBehaviour
         const float duration = 1.1f;
         for (float t = 0f; t < 1f; t += Time.deltaTime / duration)
         {
-            obj.transform.position = start + Vector3.up * (0.8f * t);
+            obj.transform.position = start + Vector3.up * (0.8f * t * scale);
             var c = color;
             c.a = t < 0.6f ? 1f : Mathf.Lerp(1f, 0f, (t - 0.6f) / 0.4f);
             tmp.color = c;

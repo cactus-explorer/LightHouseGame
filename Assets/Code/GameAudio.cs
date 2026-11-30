@@ -21,7 +21,11 @@ public class GameAudio : MonoBehaviour
     [SerializeField] private AudioClip moveSlosh;
     [Tooltip("Ship hits a rock or another ship.")]
     [SerializeField] private AudioClip crack;
+    [Tooltip("Used for any ship type without its own wreck sound below.")]
     [SerializeField] private AudioClip shipwreck;
+    [SerializeField] private AudioClip shipwreckDinghy;
+    [SerializeField] private AudioClip shipwreckSloop;
+    [SerializeField] private AudioClip shipwreckGalleon;
     [Tooltip("Ship sails off the right edge safely.")]
     [SerializeField] private AudioClip shipSaved;
     [Tooltip("Gear shift / mechanical click as the bells swap to the new key.")]
@@ -87,7 +91,7 @@ public class GameAudio : MonoBehaviour
         {
             shipManager.OnTurnAdvanced += HandleTurn;
             shipManager.OnShipDamaged += HandleDamaged;
-            shipManager.OnShipWrecked += HandleWrecked;
+            shipManager.OnShipWreckedType += HandleWrecked;
             shipManager.OnShipSaved += HandleSaved;
         }
         if (timeManager != null) timeManager.OnChordChanged += HandleChord;
@@ -119,7 +123,7 @@ public class GameAudio : MonoBehaviour
         {
             shipManager.OnTurnAdvanced -= HandleTurn;
             shipManager.OnShipDamaged -= HandleDamaged;
-            shipManager.OnShipWrecked -= HandleWrecked;
+            shipManager.OnShipWreckedType -= HandleWrecked;
             shipManager.OnShipSaved -= HandleSaved;
         }
         if (timeManager != null) timeManager.OnChordChanged -= HandleChord;
@@ -151,7 +155,13 @@ public class GameAudio : MonoBehaviour
     }
 
     private void HandleDamaged(Vector3 _) => Play(crack);
-    private void HandleWrecked(Vector3 _) => Play(shipwreck);
+    private void HandleWrecked(ShipType type, Vector3 _)
+    {
+        AudioClip clip = ShipControls.IsGalleon(type) ? shipwreckGalleon
+                       : ShipControls.IsSloop(type) ? shipwreckSloop
+                       : shipwreckDinghy;
+        Play(clip != null ? clip : shipwreck);
+    }
     private void HandleSaved(Vector3 _) => Play(shipSaved);
     private void HandleChord(int index, string chord) => Play(chordChangeClick);
     private void HandleGameOver(bool won) => Play(won ? levelWon : levelLost);

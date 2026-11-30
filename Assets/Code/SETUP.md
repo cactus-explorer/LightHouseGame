@@ -148,3 +148,56 @@ All three allow 3 wrecks. The keeper's letter shows on level 1 only.
 - **Pennant**, a small flag at the masthead in the old purple materials, so A and B can be told apart at a glance
 
 If the galleon sails backwards, set GalleonModel's Y rotation to -90. If it looks too big or small, change its scale. Its sails and hull use the material imported from the FBX. To recolour them, extract the FBX's materials (Model import settings > Materials > Extract Materials) and edit those.
+
+## Vi's models and sounds (integrated)
+
+**Ships** (`Assets/GameObjects`): every ship prefab now uses a real model, with a small flag in the old A/B colour.
+
+| Prefab | Model | Scale | Facing | Stats |
+| --- | --- | --- | --- | --- |
+| DinghyA/B | Dinghy.fbx | 0.2 (~0.6 long) | Y 90 | 1 HP, 1 hex |
+| SloopA/B | Sloop.fbx | 0.055 (~0.9 long) | Y -90 (its bow points the other way in the file) | 2 HP, 2 hexes |
+| GalleonA/B | Galleon.fbx | 0.04 (~1.4 long) | Y 90 | 3 HP, 1 hex |
+
+If a ship sails backwards, add 180 to its model's Y rotation.
+
+**Hazards:** `Rock.prefab` (Rocks.fbx with the Rock material: base colour + normal map, a random rotation per rock) and `StormCloud.prefab` (StormCloud.fbx with its texture, floating about 1.4 above the hex). Both are assigned on ObstacleManager.
+
+**Map:** `Models/Map.fbx` sits in SampleScene at the origin, at full scale. It was modelled around the grid, with the docks on the left where ships come in, open water over the board, and the lighthouse top right. The flat MapBackground quad is turned off so it doesn't cover the water; re-enable it if you remove the map.
+
+**Menu (keeper's study):** `Models/Bedroom/Bedroom.fbx` is in MainMenu, seen from the keeper's chair looking down at the desk, lit by the fire, two candles and dim moonlight. **StudyMenuHotspots** (on the Menu object) makes the room clickable by object name:
+- the **map** on the desk: Play
+- the **letter**: How to Play
+- the **candle** on the desk: Quit
+- the **bed** (out of shot from the chair, but still works if the camera moves): Quit
+
+The menu buttons are turned off (**Show Buttons** on MainMenu), so the room is the menu. Enter still starts the game. The Levels screen has no hotspot yet, so it's only reachable with the buttons on.
+
+**Sounds wired in:**
+
+| Slot | Clip |
+| --- | --- |
+| GameAudio: Move Slosh | ShipMove |
+| GameAudio: Crack | ShipHit |
+| GameAudio: Shipwreck Dinghy / Sloop / Galleon | ShipwreckDinghy / Sloop / Galleon |
+| GameAudio: Sea Ambience | OceanAmbience |
+| GameAudio: Monster Appears / Roar | SeaMonsterWarning / SeaMonsterAttack |
+| GameAudio: Storm Warning / Thunder / Storm Ambience | PreStormAmbience / ThunderCrack / StormAmbience |
+| TutorialLetter: Page Turn | PageTurn |
+| MainMenu: Menu Music / Click | Bedroom Ambience / BedroomClick |
+
+Still empty: Ship Saved, Chord Change Click, Turn Warning Tick, Level Won / Lost, and the 15 bell notes (still the piano).
+
+## Gameplay camera
+
+The SampleScene camera is placed by hand at (-1.59, 27.9, -5.63), rotated 77.2° on X. **Frame On Start** on CameraRig is off, so neither CameraRig nor the BellTower moves it. Turn it back on to go back to automatic framing.
+
+## Grid lined up with the docks
+
+The map's docks are nine piers whose ends trace the same `<` shape as the left edge of a radius-4 hex grid, so each pier is a port where ships come in. To line them up, the **GameManager** object (which owns the grid, ships, rocks, clouds and monster) is:
+- **scaled 1.73** (hexes are about 3 m across)
+- **moved to (-1.56, -0.17, -0.29)**, which puts each left-edge hex at the end of a pier, and the grid 2 cm above the map's water
+
+Every pier end meets its hex to within 0.4 m, and no hex has land inside it. To fit it this way, **all three levels now use grid radius 4** (9 rows for 9 piers); levels 2 and 3 used radius 5 before.
+
+Ship height, arrow widths, sinking, the monster's arrow, spray, popups, camera shake and the bell tower all follow the grid's scale automatically (`HexGridSystem.WorldScale`), so the GameManager can be rescaled freely.

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   levelName: Fog Rolls In
   description: Something moves beneath the fog.
-  gridRadius: 5
+  gridRadius: 4
   randomRockCount: 6
   rockCoords: []
   randomSeed: 0

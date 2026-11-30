@@ -25,6 +25,12 @@ public class CameraRig : MonoBehaviour
         if (frameOnStart) FrameGrid();
     }
 
+    /// <summary>Reframe only if this rig places the camera automatically (BellTower calls this).</summary>
+    public void RefreshIfAuto()
+    {
+        if (frameOnStart) FrameGrid();
+    }
+
     [ContextMenu("Frame Grid Now")]
     public void FrameGrid()
     {

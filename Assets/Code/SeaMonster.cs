@@ -114,8 +114,10 @@ public class SeaMonster : Obstacle
         arrow.enabled = plannedHex.HasValue;
         if (!plannedHex.HasValue) return;
 
-        Vector3 from = manager.Grid.GetHexWorldPosition(Coord) + Vector3.up * 0.15f;
-        Vector3 to = manager.Grid.GetHexWorldPosition(plannedHex.Value) + Vector3.up * 0.15f;
+        float scale = manager.Grid.WorldScale;
+        arrow.widthMultiplier = scale;
+        Vector3 from = manager.Grid.GetHexWorldPosition(Coord) + Vector3.up * (0.15f * scale);
+        Vector3 to = manager.Grid.GetHexWorldPosition(plannedHex.Value) + Vector3.up * (0.15f * scale);
         arrow.SetPosition(0, Vector3.Lerp(from, to, 0.3f));
         arrow.SetPosition(1, Vector3.Lerp(from, to, 0.9f));
     }

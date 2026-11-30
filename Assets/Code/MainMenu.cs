@@ -29,6 +29,8 @@ public class MainMenu : MonoBehaviour
     [Header("Look")]
     [Tooltip("Turn off once the keeper's study is built and its objects do the job instead.")]
     [SerializeField] private bool showButtons = true;
+    [Tooltip("Moves the button column sideways (e.g. -620 for the left side, so a 3D scene shows on the right).")]
+    [SerializeField] private float buttonsX = 0f;
     [Tooltip("Darken the screen behind the menu. Turn down if there's a 3D study scene behind it.")]
     [SerializeField, Range(0f, 1f)] private float backgroundDim = 0.85f;
     [SerializeField] private Color backgroundColor = new Color(0.07f, 0.09f, 0.12f);
@@ -184,13 +186,23 @@ public class MainMenu : MonoBehaviour
 
         if (over != hovered)
         {
-            if (hovered != null) hovered.SetHovered(false);
+            SetGroupHovered(hovered, false);
             hovered = over;
-            if (hovered != null) hovered.SetHovered(true);
+            SetGroupHovered(hovered, true);
             hoverLabel.text = hovered != null ? hovered.hoverText : "";
         }
 
         if (hovered != null && mouse != null && mouse.leftButton.wasPressedThisFrame) Run(hovered.action);
+    }
+
+    private void SetGroupHovered(MenuInteractable target, bool on)
+    {
+        if (target == null) return;
+        if (string.IsNullOrEmpty(target.group)) { target.SetHovered(on); return; }
+        foreach (var m in FindObjectsByType<MenuInteractable>(FindObjectsSortMode.None))
+        {
+            if (m.group == target.group) m.SetHovered(on);
+        }
     }
 
     // ------------------------------------------------------------------ Building
@@ -233,12 +245,12 @@ public class MainMenu : MonoBehaviour
             bool canQuit = Application.platform != RuntimePlatform.WebGLPlayer; // Quit does nothing in a browser
             bool continuing = LevelProgress.UnlockedCount > 1 && catalog.Count > 1;
             int continueLevel = Mathf.Min(LevelProgress.UnlockedCount, catalog.Count);
-            AddButton(root, continuing ? $"Continue  (Level {continueLevel})" : "Play", new Vector2(0, 80), Play, new Vector2(600, 90));
+            AddButton(root, continuing ? $"Continue  (Level {continueLevel})" : "Play", new Vector2(buttonsX, 80), Play, new Vector2(600, 90));
             float y = -40;
-            if (catalog.Count > 1) { AddButton(root, "Levels", new Vector2(0, y), () => ShowLevels(true)); y -= 120; }
-            AddButton(root, "How to Play", new Vector2(0, y), () => ShowHowToPlay(true));
+            if (catalog.Count > 1) { AddButton(root, "Levels", new Vector2(buttonsX, y), () => ShowLevels(true)); y -= 120; }
+            AddButton(root, "How to Play", new Vector2(buttonsX, y), () => ShowHowToPlay(true));
             y -= 120;
-            if (canQuit) AddButton(root, "Quit", new Vector2(0, y), Quit);
+            if (canQuit) AddButton(root, "Quit", new Vector2(buttonsX, y), Quit);
         }
 
         Label(root, "Hint", "Press Enter to start", 28, new Vector2(0.5f, 0f), new Vector2(0, 60), new Vector2(800, 50))
