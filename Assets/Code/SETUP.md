@@ -165,10 +165,11 @@ If a ship sails backwards, add 180 to its model's Y rotation.
 
 **Map:** `Models/Map.fbx` sits in SampleScene at the origin, at full scale. It was modelled around the grid, with the docks on the left where ships come in, open water over the board, and the lighthouse top right. The flat MapBackground quad is turned off so it doesn't cover the water; re-enable it if you remove the map.
 
-**Menu (keeper's study):** `Models/Bedroom/Bedroom.fbx` is in MainMenu, seen from the open front-left corner, lit by the fire, two candles and dim moonlight. **StudyMenuHotspots** (on the Menu object) makes the room clickable by object name:
+**Menu (keeper's study):** `Models/Bedroom/Bedroom.fbx` is in MainMenu, seen from the keeper's chair looking down at the desk, lit by the fire, two candles and dim moonlight. **StudyMenuHotspots** (on the Menu object) makes the room clickable by object name:
 - the **map** on the desk: Play
 - the **letter**: How to Play
-- the **bed**: Quit
+- the **candle** on the desk: Quit
+- the **bed** (out of shot from the chair, but still works if the camera moves): Quit
 
 The menu buttons are turned off (**Show Buttons** on MainMenu), so the room is the menu. Enter still starts the game. The Levels screen has no hotspot yet, so it's only reachable with the buttons on.
 
