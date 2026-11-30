@@ -74,7 +74,7 @@ public class BellTower : MonoBehaviour
 
         // The camera framed the grid before this existed; reframe to include the tower.
         var rig = FindAnyObjectByType<CameraRig>();
-        if (rig != null) rig.FrameGrid();
+        if (rig != null) rig.RefreshIfAuto();
     }
 
     void OnDestroy()

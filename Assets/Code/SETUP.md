@@ -187,3 +187,7 @@ The menu buttons are turned off (**Show Buttons** on MainMenu), so the room is t
 | MainMenu: Menu Music / Click | Bedroom Ambience / BedroomClick |
 
 Still empty: Ship Saved, Chord Change Click, Turn Warning Tick, Level Won / Lost, and the 15 bell notes (still the piano).
+
+## Gameplay camera
+
+The SampleScene camera is placed by hand at (-1.59, 27.9, -5.63), rotated 77.2° on X. **Frame On Start** on CameraRig is off, so neither CameraRig nor the BellTower moves it. Turn it back on to go back to automatic framing.
