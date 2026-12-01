@@ -227,3 +227,11 @@ How it works (`Assets/Shaders`):
 Clicking the **fireplace** (or its logs) in the keeper's study opens a Credits panel: "A game by violapog and catalac with additional contributions by KameLeon." Esc or Back closes it. The text is **Credits Text** on MainMenu. Hover text: "Sit by the fire (credits)". From the menu camera the keeper and desk hide part of the fireplace, but the top of it is clickable.
 
 The map's hover text, and the last button in the keeper's letter, now say **Start Your Shift**.
+
+## Ambience and preloading
+
+- **Gameplay:** `OceanAmbience` loops for the whole level (GameAudio > Sea Ambience), including pauses, the keeper's letter and the results screen.
+- **Main menu:** `Bedroom Ambience` loops (MainMenu > Menu Music) and fades out when you start your shift.
+- **Sea monster:** `SeaMonsterWarning` plays when a monster appears (GameAudio > Monster Appears), in levels 2 and 3.
+- Both ambience files are imported as **Streaming**, the usual setting for long loops, so they aren't fully decompressed into memory.
+- Every sound in the project is imported with Preload Audio Data off, so GameAudio, NoteInputHandler, MainMenu and TutorialLetter load their clips when the scene starts (`AudioPreload`). The first play of a sound, like the monster warning or a piano note, is then immediate.

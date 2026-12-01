@@ -67,6 +67,7 @@ public class TutorialLetter : MonoBehaviour
         UIBuilder.EnsureEventSystem();
         audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.ignoreListenerPause = true;
+        AudioPreload.Load(pageTurnSound);
         Build();
 
         bool seen = PlayerPrefs.GetInt(SeenKey, 0) == 1;

@@ -66,6 +66,7 @@ public class MainMenu : MonoBehaviour
         EnsureEventSystem();
         BuildUI();
 
+        AudioPreload.Load(menuMusic, clickSound);
         audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
         if (menuMusic != null)
