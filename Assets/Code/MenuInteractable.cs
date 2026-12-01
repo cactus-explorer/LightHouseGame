@@ -31,6 +31,9 @@ public class MenuInteractable : MonoBehaviour
 
     public void SetHovered(bool hovered)
     {
+        var ants = GetComponent<MarchingAntsOutline>();
+        if (ants != null) ants.SetHovered(hovered);
+
         if (renderers == null) return;
         foreach (var r in renderers)
         {

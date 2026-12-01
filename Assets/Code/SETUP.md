@@ -208,3 +208,16 @@ Ship height, arrow widths, sinking, the monster's arrow, spray, popups, camera s
 - **Galleon.fbx / Sloop.fbx** now come with Wood, Sail and Rope materials. Their size and facing didn't change, so the prefabs needed nothing. The sloop no longer contains a camera and light.
 - **Map.fbx** got fixed normals and real materials (grass, sand, rock, brick...). Its geometry didn't move, so the grid still lines up with the docks.
 - **Bedroom with the keeper:** the new bedroom model (uploaded as `bedroomrealashellfrfr.fbx`) now **replaces `Bedroom.fbx`**, keeping the original `.meta` and ID, so the MainMenu scene, camera, lights and clickable objects carry on working. It's the same room plus the keeper sitting at the desk. His face material finds `jeffm face.jpg` by file name, since it's in the same folder. From the menu camera he doesn't block the map, letter or candle. **To update the bedroom again, upload the new file as `Bedroom.fbx` over the old one**; don't delete its `.meta`, or the menu scene loses the model.
+
+## Marching ants on the menu's clickable objects
+
+Every clickable object in the keeper's study (the map, the letter and stamp, the desk candle, the bed) has an animated dashed "marching ants" border. It's dim and slow at rest, and wider, brighter and faster when hovered. StudyMenuHotspots adds it at start (**Ants Mask** / **Ants Outline** materials on the Menu object; untick **Ants When Idle** to show the border only on hover).
+
+How it works (`Assets/Shaders`):
+- **MarchingAntsMask** marks each clickable object's exact on-screen shape in the stencil buffer, drawing nothing.
+- **MarchingAnts** draws the object again, grown outward by a few pixels from its centre on screen, only where the mask isn't, so only a rim shows. The rim is filled with diagonal stripes that slide over time, which reads as marching dashes. Growing from the centre on screen (not along the surface) also works for the flat map and letter.
+- Objects in one group share the mask, so there's no border between the letter and its stamp, or between the bed's pieces. The ants are hidden wherever something is in front, such as the keeper.
+
+**To tune:** the dash colours and dash length are on `Materials/MarchingAnts.mat`. Width, speed and opacity for idle and hover are on the **MarchingAntsOutline** component that appears on each object in Play mode; change the defaults in `MarchingAntsOutline.cs` to keep them.
+
+`Bedroom.fbx` is now imported with **Read/Write enabled**, which the click colliders need in a built game.

@@ -19,6 +19,13 @@ public class StudyMenuHotspots : MonoBehaviour
         public string group;
     }
 
+    [Header("Marching ants outline")]
+    [Tooltip("Lighthouse/MarchingAntsMask material. Leave both empty for no outline.")]
+    [SerializeField] private Material antsMask;
+    [Tooltip("Lighthouse/MarchingAnts material (colours and dash length are set on it).")]
+    [SerializeField] private Material antsOutline;
+    [SerializeField] private bool antsWhenIdle = true;
+
     [Tooltip("Only search under this object (the Bedroom model). Empty = the whole scene.")]
     [SerializeField] private Transform searchRoot;
 
@@ -57,6 +64,15 @@ public class StudyMenuHotspots : MonoBehaviour
             item.action = h.action;
             item.hoverText = h.hoverText;
             item.group = h.group;
+
+            if (antsMask != null && antsOutline != null && t.GetComponent<MeshFilter>() != null &&
+                t.GetComponent<MarchingAntsOutline>() == null)
+            {
+                var ants = t.gameObject.AddComponent<MarchingAntsOutline>();
+                ants.maskMaterial = antsMask;
+                ants.antsMaterial = antsOutline;
+                ants.showWhenIdle = antsWhenIdle;
+            }
         }
     }
 
