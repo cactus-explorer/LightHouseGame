@@ -201,3 +201,10 @@ The map's docks are nine piers whose ends trace the same `<` shape as the left e
 Every pier end meets its hex to within 0.4 m, and no hex has land inside it. To fit it this way, **all three levels now use grid radius 4** (9 rows for 9 piers); levels 2 and 3 used radius 5 before.
 
 Ship height, arrow widths, sinking, the monster's arrow, spray, popups, camera shake and the bell tower all follow the grid's scale automatically (`HexGridSystem.WorldScale`), so the GameManager can be rescaled freely.
+
+## Sea monster model and updated models (Nov 30)
+
+- **SeaMonster.prefab** (`Assets/GameObjects`) uses Vi's `Sea Monster.fbx`: a serpent with two humps and a head. It's scaled 0.44 (about 1.6 units long, inside one hex) and turned -53.8° so the head points along +Z, and it's assigned to **Monster Prefab** on ObstacleManager. The monster now **turns to face the hex it will strike next**, so its head agrees with its red arrow (**Face Next Move** on the SeaMonster component). If it swims sideways or backwards, change SeaMonsterModel's Y rotation.
+- **Galleon.fbx / Sloop.fbx** now come with Wood, Sail and Rope materials. Their size and facing didn't change, so the prefabs needed nothing. The sloop no longer contains a camera and light.
+- **Map.fbx** got fixed normals and real materials (grass, sand, rock, brick...). Its geometry didn't move, so the grid still lines up with the docks.
+- **jeffm face.jpg** is in `Models/Bedroom` but nothing uses it yet. `Bedroom.fbx` wasn't updated in the "Bedroom with fixed normals and Jeffm" upload, so the model with the face still needs pushing.

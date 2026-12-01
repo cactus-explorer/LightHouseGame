@@ -766,7 +766,7 @@ MonoBehaviour:
   monsterCount: 1
   monsterFirstTurn: 6
   monsterMinDistanceFromShips: 3
-  monsterPrefab: {fileID: 0}
+  monsterPrefab: {fileID: 5000000000000000001, guid: 556ac2896b5549efb4f882186a59c324, type: 3}
   placeholderMonsterColor: {r: 0.45, g: 0.15, b: 0.55, a: 1}
   monsterTelegraphTint: {r: 1, g: 0.3, b: 0.25, a: 1}
   enableStorms: 1
