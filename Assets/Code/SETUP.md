@@ -221,3 +221,9 @@ How it works (`Assets/Shaders`):
 **To tune:** the dash colours and dash length are on `Materials/MarchingAnts.mat`. Width, speed and opacity for idle and hover are on the **MarchingAntsOutline** component that appears on each object in Play mode; change the defaults in `MarchingAntsOutline.cs` to keep them.
 
 `Bedroom.fbx` is now imported with **Read/Write enabled**, which the click colliders need in a built game.
+
+## Credits (the fireplace)
+
+Clicking the **fireplace** (or its logs) in the keeper's study opens a Credits panel: "A game by violapog and catalac with additional contributions by KameLeon." Esc or Back closes it. The text is **Credits Text** on MainMenu. Hover text: "Sit by the fire (credits)". From the menu camera the keeper and desk hide part of the fireplace, but the top of it is clickable.
+
+The map's hover text, and the last button in the keeper's letter, now say **Start Your Shift**.

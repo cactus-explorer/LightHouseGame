@@ -7,7 +7,7 @@ using UnityEngine;
 [RequireComponent(typeof(Collider))]
 public class MenuInteractable : MonoBehaviour
 {
-    public enum MenuAction { Play, HowToPlay, Quit }
+    public enum MenuAction { Play, HowToPlay, Quit, Credits }
 
     public MenuAction action = MenuAction.Play;
 

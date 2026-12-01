@@ -142,7 +142,7 @@ public class TutorialLetter : MonoBehaviour
         bodyText.text = pages[page].Replace("{goal}", goal).Replace("{wrecks}", wrecks);
         pageText.text = $"{page + 1} / {pages.Length}";
         backButton.SetActive(page > 0);
-        nextLabel.text = page >= pages.Length - 1 ? "Set sail" : "Next";
+        nextLabel.text = page >= pages.Length - 1 ? "Start Your Shift" : "Next";
     }
 
     [ContextMenu("Forget That The Letter Was Seen")]

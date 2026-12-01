@@ -31,10 +31,12 @@ public class StudyMenuHotspots : MonoBehaviour
 
     [SerializeField] private Hotspot[] hotspots =
     {
-        new Hotspot { objectName = "Map",        action = MenuInteractable.MenuAction.Play,      hoverText = "Set sail",                  group = "map" },
+        new Hotspot { objectName = "Map",        action = MenuInteractable.MenuAction.Play,      hoverText = "Start Your Shift",          group = "map" },
         new Hotspot { objectName = "Letter",     action = MenuInteractable.MenuAction.HowToPlay, hoverText = "Read the old keeper's letter", group = "letter" },
         new Hotspot { objectName = "Stamp",      action = MenuInteractable.MenuAction.HowToPlay, hoverText = "Read the old keeper's letter", group = "letter" },
         new Hotspot { objectName = "Candle.001", action = MenuInteractable.MenuAction.Quit,      hoverText = "Blow out the candle (quit)", group = "candle" },
+        new Hotspot { objectName = "Fireplace",  action = MenuInteractable.MenuAction.Credits,   hoverText = "Sit by the fire (credits)", group = "fireplace" },
+        new Hotspot { objectName = "Logs",       action = MenuInteractable.MenuAction.Credits,   hoverText = "Sit by the fire (credits)", group = "fireplace" },
         new Hotspot { objectName = "Bedframe",   action = MenuInteractable.MenuAction.Quit,      hoverText = "Turn in for the night (quit)", group = "bed" },
         new Hotspot { objectName = "Mattress",   action = MenuInteractable.MenuAction.Quit,      hoverText = "Turn in for the night (quit)", group = "bed" },
         new Hotspot { objectName = "Pillow",     action = MenuInteractable.MenuAction.Quit,      hoverText = "Turn in for the night (quit)", group = "bed" },
