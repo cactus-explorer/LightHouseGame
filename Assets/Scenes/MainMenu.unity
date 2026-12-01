@@ -335,7 +335,7 @@ MonoBehaviour:
   hotspots:
   - objectName: Map
     action: 0
-    hoverText: Set sail
+    hoverText: Start Your Shift
     group: map
   - objectName: Letter
     action: 1
@@ -349,6 +349,14 @@ MonoBehaviour:
     action: 2
     hoverText: Blow out the candle (quit)
     group: candle
+  - objectName: Fireplace
+    action: 3
+    hoverText: Sit by the fire (credits)
+    group: fireplace
+  - objectName: Logs
+    action: 3
+    hoverText: Sit by the fire (credits)
+    group: fireplace
   - objectName: Bedframe
     action: 2
     hoverText: Turn in for the night (quit)
