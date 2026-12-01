@@ -14,10 +14,15 @@ public class SeaMonster : Obstacle
     [Tooltip("Chance each turn that it heads toward the nearest ship instead of wandering.")]
     [Range(0f, 1f)] public float chaseChance = 0.6f;
     public float moveDuration = 0.4f;
+    [Tooltip("Turn to face the hex it will strike next. The model's head should point along +Z.")]
+    public bool faceNextMove = true;
+    public float turnSpeed = 6f;
     public Color arrowColor = new Color(1f, 0.25f, 0.2f, 0.95f);
     public Material arrowMaterial;
 
     private Vector2Int? plannedHex;
+    private Quaternion targetRotation = Quaternion.identity;
+    private bool hasTarget;
     private LineRenderer arrow;
 
     public override Vector2Int? TelegraphHex => plannedHex;
@@ -83,6 +88,23 @@ public class SeaMonster : Obstacle
         }
 
         UpdateArrow(manager);
+
+        if (faceNextMove && plannedHex.HasValue)
+        {
+            Vector3 dir = manager.Grid.GetHexWorldPosition(plannedHex.Value) - manager.Grid.GetHexWorldPosition(Coord);
+            dir.y = 0f;
+            if (dir.sqrMagnitude > 0.0001f)
+            {
+                targetRotation = Quaternion.LookRotation(dir.normalized, Vector3.up);
+                hasTarget = true;
+            }
+        }
+    }
+
+    void Update()
+    {
+        if (!hasTarget) return;
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 1f - Mathf.Exp(-turnSpeed * Time.deltaTime));
     }
 
     // ------------------------------------------------------------------ Visuals

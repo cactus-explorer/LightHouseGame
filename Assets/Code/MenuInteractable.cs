@@ -7,7 +7,7 @@ using UnityEngine;
 [RequireComponent(typeof(Collider))]
 public class MenuInteractable : MonoBehaviour
 {
-    public enum MenuAction { Play, HowToPlay, Quit }
+    public enum MenuAction { Play, HowToPlay, Quit, Credits }
 
     public MenuAction action = MenuAction.Play;
 
@@ -31,6 +31,9 @@ public class MenuInteractable : MonoBehaviour
 
     public void SetHovered(bool hovered)
     {
+        var ants = GetComponent<MarchingAntsOutline>();
+        if (ants != null) ants.SetHovered(hovered);
+
         if (renderers == null) return;
         foreach (var r in renderers)
         {

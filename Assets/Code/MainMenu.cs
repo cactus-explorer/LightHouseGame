@@ -12,7 +12,8 @@ using UnityEngine.UI;
 /// Main menu, built in code so the scene only needs this one component (plus a camera).
 ///  - Title, Play, How to Play, Quit buttons
 ///  - How to Play panel with the rules and the key for every ship (from ShipControls)
-///  - Enter starts the game, Esc closes the How to Play panel
+///  - Credits panel (opened by clicking the fireplace in the keeper's study)
+///  - Enter starts the game, Esc closes an open panel
 ///  - Any MenuInteractable in the scene (window, bed...) can be clicked too, for the keeper's study idea
 ///  - Optional looping menu music, and a fade to black when starting
 /// </summary>
@@ -25,6 +26,8 @@ public class MainMenu : MonoBehaviour
     [Header("Text")]
     [SerializeField] private string title = "Untitled Lighthouse Game";
     [SerializeField] private string subtitle = "(But The Lighthouse Is Also A Belltower)";
+    [SerializeField, TextArea(2, 6)] private string creditsText =
+        "A game by violapog and catalac with additional contributions by KameLeon.";
 
     [Header("Look")]
     [Tooltip("Turn off once the keeper's study is built and its objects do the job instead.")]
@@ -49,6 +52,7 @@ public class MainMenu : MonoBehaviour
 
     private AudioSource audioSource;
     private GameObject howToPlayPanel;
+    private GameObject creditsPanel;
     private GameObject levelsPanel;
     private LevelCatalog catalog;
     private CanvasGroup fadeGroup;
@@ -62,6 +66,7 @@ public class MainMenu : MonoBehaviour
         EnsureEventSystem();
         BuildUI();
 
+        AudioPreload.Load(menuMusic, clickSound);
         audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
         if (menuMusic != null)
@@ -84,7 +89,8 @@ public class MainMenu : MonoBehaviour
         {
             if (keyboard.escapeKey.wasPressedThisFrame && howToPlayPanel.activeSelf) ShowHowToPlay(false);
             else if (keyboard.escapeKey.wasPressedThisFrame && levelsPanel != null && levelsPanel.activeSelf) ShowLevels(false);
-            else if (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame) Play();
+            else if (keyboard.escapeKey.wasPressedThisFrame && creditsPanel.activeSelf) ShowCredits(false);
+            else if (!AnyPanelOpen && (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame)) Play();
         }
 
         HandleInteractables();
@@ -102,6 +108,15 @@ public class MainMenu : MonoBehaviour
         LevelProgress.CurrentIndex = Mathf.Max(0, index);
         PlayClick();
         StartCoroutine(StartGameRoutine());
+    }
+
+    private bool AnyPanelOpen =>
+        howToPlayPanel.activeSelf || creditsPanel.activeSelf || (levelsPanel != null && levelsPanel.activeSelf);
+
+    public void ShowCredits(bool show)
+    {
+        PlayClick();
+        creditsPanel.SetActive(show);
     }
 
     public void ShowLevels(bool show)
@@ -133,6 +148,7 @@ public class MainMenu : MonoBehaviour
             case MenuInteractable.MenuAction.Play: Play(); break;
             case MenuInteractable.MenuAction.HowToPlay: ShowHowToPlay(true); break;
             case MenuInteractable.MenuAction.Quit: Quit(); break;
+            case MenuInteractable.MenuAction.Credits: ShowCredits(true); break;
         }
     }
 
@@ -177,7 +193,7 @@ public class MainMenu : MonoBehaviour
 
         // Ignore the 3D scene while the pointer is over a button or the How to Play panel is open.
         bool pointerOnUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
-        if (cam != null && mouse != null && !pointerOnUI && !howToPlayPanel.activeSelf && (levelsPanel == null || !levelsPanel.activeSelf))
+        if (cam != null && mouse != null && !pointerOnUI && !AnyPanelOpen)
         {
             Ray ray = cam.ScreenPointToRay(mouse.position.ReadValue());
             if (Physics.Raycast(ray, out RaycastHit hit, 100f))
@@ -261,6 +277,7 @@ public class MainMenu : MonoBehaviour
 
         BuildHowToPlay(root);
         if (catalog.Count > 1) BuildLevels(root);
+        BuildCredits(root);
 
         // Fade overlay, on top of everything
         var fade = Stretch(root, "Fade");
@@ -268,6 +285,19 @@ public class MainMenu : MonoBehaviour
         fadeImage.color = Color.black;
         fadeGroup = fade.gameObject.AddComponent<CanvasGroup>();
         fadeGroup.alpha = 1f;
+    }
+
+    private void BuildCredits(RectTransform root)
+    {
+        var panel = Rect(root, "Credits", new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1100, 520));
+        panel.gameObject.AddComponent<Image>().color = panelColor;
+        creditsPanel = panel.gameObject;
+
+        Label(panel, "Title", "<b>Credits</b>", 64, new Vector2(0.5f, 0.5f), new Vector2(0, 170), new Vector2(1000, 90));
+        Label(panel, "Body", creditsText, 40, new Vector2(0.5f, 0.5f), new Vector2(0, 10), new Vector2(940, 220)); // wraps within the box
+
+        AddButton(panel, "Back", new Vector2(0, -180), () => ShowCredits(false));
+        creditsPanel.SetActive(false);
     }
 
     private void BuildHowToPlay(RectTransform root)

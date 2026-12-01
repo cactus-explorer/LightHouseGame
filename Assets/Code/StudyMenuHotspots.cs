@@ -19,15 +19,24 @@ public class StudyMenuHotspots : MonoBehaviour
         public string group;
     }
 
+    [Header("Marching ants outline")]
+    [Tooltip("Lighthouse/MarchingAntsMask material. Leave both empty for no outline.")]
+    [SerializeField] private Material antsMask;
+    [Tooltip("Lighthouse/MarchingAnts material (colours and dash length are set on it).")]
+    [SerializeField] private Material antsOutline;
+    [SerializeField] private bool antsWhenIdle = true;
+
     [Tooltip("Only search under this object (the Bedroom model). Empty = the whole scene.")]
     [SerializeField] private Transform searchRoot;
 
     [SerializeField] private Hotspot[] hotspots =
     {
-        new Hotspot { objectName = "Map",        action = MenuInteractable.MenuAction.Play,      hoverText = "Set sail",                  group = "map" },
+        new Hotspot { objectName = "Map",        action = MenuInteractable.MenuAction.Play,      hoverText = "Start Your Shift",          group = "map" },
         new Hotspot { objectName = "Letter",     action = MenuInteractable.MenuAction.HowToPlay, hoverText = "Read the old keeper's letter", group = "letter" },
         new Hotspot { objectName = "Stamp",      action = MenuInteractable.MenuAction.HowToPlay, hoverText = "Read the old keeper's letter", group = "letter" },
         new Hotspot { objectName = "Candle.001", action = MenuInteractable.MenuAction.Quit,      hoverText = "Blow out the candle (quit)", group = "candle" },
+        new Hotspot { objectName = "Fireplace",  action = MenuInteractable.MenuAction.Credits,   hoverText = "Sit by the fire (credits)", group = "fireplace" },
+        new Hotspot { objectName = "Logs",       action = MenuInteractable.MenuAction.Credits,   hoverText = "Sit by the fire (credits)", group = "fireplace" },
         new Hotspot { objectName = "Bedframe",   action = MenuInteractable.MenuAction.Quit,      hoverText = "Turn in for the night (quit)", group = "bed" },
         new Hotspot { objectName = "Mattress",   action = MenuInteractable.MenuAction.Quit,      hoverText = "Turn in for the night (quit)", group = "bed" },
         new Hotspot { objectName = "Pillow",     action = MenuInteractable.MenuAction.Quit,      hoverText = "Turn in for the night (quit)", group = "bed" },
@@ -57,6 +66,15 @@ public class StudyMenuHotspots : MonoBehaviour
             item.action = h.action;
             item.hoverText = h.hoverText;
             item.group = h.group;
+
+            if (antsMask != null && antsOutline != null && t.GetComponent<MeshFilter>() != null &&
+                t.GetComponent<MarchingAntsOutline>() == null)
+            {
+                var ants = t.gameObject.AddComponent<MarchingAntsOutline>();
+                ants.maskMaterial = antsMask;
+                ants.antsMaterial = antsOutline;
+                ants.showWhenIdle = antsWhenIdle;
+            }
         }
     }
 

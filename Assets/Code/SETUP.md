@@ -201,3 +201,37 @@ The map's docks are nine piers whose ends trace the same `<` shape as the left e
 Every pier end meets its hex to within 0.4 m, and no hex has land inside it. To fit it this way, **all three levels now use grid radius 4** (9 rows for 9 piers); levels 2 and 3 used radius 5 before.
 
 Ship height, arrow widths, sinking, the monster's arrow, spray, popups, camera shake and the bell tower all follow the grid's scale automatically (`HexGridSystem.WorldScale`), so the GameManager can be rescaled freely.
+
+## Sea monster model and updated models (Nov 30)
+
+- **SeaMonster.prefab** (`Assets/GameObjects`) uses Vi's `Sea Monster.fbx`: a serpent with two humps and a head. It's scaled 0.44 (about 1.6 units long, inside one hex) and turned -53.8° so the head points along +Z, and it's assigned to **Monster Prefab** on ObstacleManager. The monster now **turns to face the hex it will strike next**, so its head agrees with its red arrow (**Face Next Move** on the SeaMonster component). If it swims sideways or backwards, change SeaMonsterModel's Y rotation.
+- **Galleon.fbx / Sloop.fbx** now come with Wood, Sail and Rope materials. Their size and facing didn't change, so the prefabs needed nothing. The sloop no longer contains a camera and light.
+- **Map.fbx** got fixed normals and real materials (grass, sand, rock, brick...). Its geometry didn't move, so the grid still lines up with the docks.
+- **Bedroom with the keeper:** the new bedroom model (uploaded as `bedroomrealashellfrfr.fbx`) now **replaces `Bedroom.fbx`**, keeping the original `.meta` and ID, so the MainMenu scene, camera, lights and clickable objects carry on working. It's the same room plus the keeper sitting at the desk. His face material finds `jeffm face.jpg` by file name, since it's in the same folder. From the menu camera he doesn't block the map, letter or candle. **To update the bedroom again, upload the new file as `Bedroom.fbx` over the old one**; don't delete its `.meta`, or the menu scene loses the model.
+
+## Marching ants on the menu's clickable objects
+
+Every clickable object in the keeper's study (the map, the letter and stamp, the desk candle, the bed) has an animated dashed "marching ants" border. It's dim and slow at rest, and wider, brighter and faster when hovered. StudyMenuHotspots adds it at start (**Ants Mask** / **Ants Outline** materials on the Menu object; untick **Ants When Idle** to show the border only on hover).
+
+How it works (`Assets/Shaders`):
+- **MarchingAntsMask** marks each clickable object's exact on-screen shape in the stencil buffer, drawing nothing.
+- **MarchingAnts** draws the object again, grown outward by a few pixels from its centre on screen, only where the mask isn't, so only a rim shows. The rim is filled with diagonal stripes that slide over time, which reads as marching dashes. Growing from the centre on screen (not along the surface) also works for the flat map and letter.
+- Objects in one group share the mask, so there's no border between the letter and its stamp, or between the bed's pieces. The ants are hidden wherever something is in front, such as the keeper.
+
+**To tune:** the dash colours and dash length are on `Materials/MarchingAnts.mat`. Width, speed and opacity for idle and hover are on the **MarchingAntsOutline** component that appears on each object in Play mode; change the defaults in `MarchingAntsOutline.cs` to keep them.
+
+`Bedroom.fbx` is now imported with **Read/Write enabled**, which the click colliders need in a built game.
+
+## Credits (the fireplace)
+
+Clicking the **fireplace** (or its logs) in the keeper's study opens a Credits panel: "A game by violapog and catalac with additional contributions by KameLeon." Esc or Back closes it. The text is **Credits Text** on MainMenu. Hover text: "Sit by the fire (credits)". From the menu camera the keeper and desk hide part of the fireplace, but the top of it is clickable.
+
+The map's hover text, and the last button in the keeper's letter, now say **Start Your Shift**.
+
+## Ambience and preloading
+
+- **Gameplay:** `OceanAmbience` loops for the whole level (GameAudio > Sea Ambience), including pauses, the keeper's letter and the results screen.
+- **Main menu:** `Bedroom Ambience` loops (MainMenu > Menu Music) and fades out when you start your shift.
+- **Sea monster:** `SeaMonsterWarning` plays when a monster appears (GameAudio > Monster Appears), in levels 2 and 3.
+- Both ambience files are imported as **Streaming**, the usual setting for long loops, so they aren't fully decompressed into memory.
+- Every sound in the project is imported with Preload Audio Data off, so GameAudio, NoteInputHandler, MainMenu and TutorialLetter load their clips when the scene starts (`AudioPreload`). The first play of a sound, like the monster warning or a piano note, is then immediate.

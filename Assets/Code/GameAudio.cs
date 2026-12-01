@@ -58,6 +58,11 @@ public class GameAudio : MonoBehaviour
         if (gameManager == null) gameManager = FindAnyObjectByType<GameManager>();
         if (obstacleManager == null) obstacleManager = FindAnyObjectByType<ObstacleManager>();
 
+        // Load every effect now so the first play (e.g. the sea monster's warning) isn't delayed.
+        AudioPreload.Load(moveSlosh, crack, shipwreck, shipwreckDinghy, shipwreckSloop, shipwreckGalleon, shipSaved,
+                          chordChangeClick, turnWarningTick, levelWon, levelLost, monsterAppears, monsterRoar,
+                          stormWarning, thunder);
+
         if (sfxSource == null) sfxSource = gameObject.AddComponent<AudioSource>();
         sfxSource.playOnAwake = false;
 

@@ -26,6 +26,9 @@ public class NoteInputHandler : MonoBehaviour
     {
         if (timeManager == null) timeManager = FindAnyObjectByType<TimeManager>();
         if (shipManager == null) shipManager = FindAnyObjectByType<ShipManager>();
+        AudioPreload.Load(clipsC);
+        AudioPreload.Load(clipsF);
+        AudioPreload.Load(clipsG);
     }
 
     void Update()
