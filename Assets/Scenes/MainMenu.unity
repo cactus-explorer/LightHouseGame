@@ -328,6 +328,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0490b86ba6334f25bdbda93fd1e7f505, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StudyMenuHotspots
+  antsMask: {fileID: 2100000, guid: 27ca021751e04a0d84f2b46878e3e1bd, type: 2}
+  antsOutline: {fileID: 2100000, guid: 60a23ad8fe9d4b4ab08bf963a6dabef0, type: 2}
+  antsWhenIdle: 1
   searchRoot: {fileID: 0}
   hotspots:
   - objectName: Map
